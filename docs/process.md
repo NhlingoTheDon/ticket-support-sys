@@ -6,16 +6,16 @@ One learner owns the product, board, and code. The guide reviews plans and pull 
 
 ## Sprint map
 
-Use one-week sprints. Adjust the dates if you start later.
+Use one-week sprints. The schedule below starts today, 30 December 2026.
 
-| Sprint | Goal | Example dates |
+| Sprint | Goal | Dates |
 | --- | --- | --- |
-| Sprint 0 | Plan the work | 4 to 10 January 2027 |
-| Sprint 1 | Build the foundation | 11 to 17 January 2027 |
-| Sprint 2 | Add accounts | 18 to 24 January 2027 |
-| Sprint 3 | Create and list tickets | 25 to 31 January 2027 |
-| Sprint 4 | View and close tickets | 1 to 7 February 2027 |
-| Sprint 5 | Make it release-ready | 8 to 14 February 2027 |
+| Sprint 0 | Plan the work | 30 December 2026 to 5 January 2027 |
+| Sprint 1 | Build the foundation | 6 to 12 January 2027 |
+| Sprint 2 | Add accounts | 13 to 19 January 2027 |
+| Sprint 3 | Create and list tickets | 20 to 26 January 2027 |
+| Sprint 4 | View and close tickets | 27 January to 2 February 2027 |
+| Sprint 5 | Make it release-ready | 3 to 9 February 2027 |
 
 ## Definition of Ready
 
