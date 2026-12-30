@@ -134,6 +134,8 @@ Negative:
 ## Follow-ups
 
 - In Sprint 1, record the exact installed versions of Next.js, React, Prisma, bcryptjs, jose, and zod in this ADR.
+  - Recorded 2026-12-30 (issue #10): Next.js 16.5.3, React 19.3.1, TypeScript 5.x, Tailwind CSS 4.3.3, ESLint 10.x. Note: Next.js 16.x was installed instead of the 15.x baseline; the App Router APIs used here are compatible.
+  - Prisma, bcryptjs, jose, and zod versions will be recorded when those packages are added (issues #11-#12 and later).
 - In Sprint 5, configure Sentry scrubbing and inspect one test event.
 - If Sentry is not used, write ADR 0002 to change the requirements.
 - After Sprint 5, decide whether to deploy. Deployment is not part of the MVP.
