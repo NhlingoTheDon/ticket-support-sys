@@ -3,7 +3,7 @@
 import { jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createSession } from "./session";
+import { createSession, destroySession } from "./session";
 
 vi.mock("next/headers", () => ({
   cookies: vi.fn(),
@@ -47,6 +47,39 @@ describe("createSession", () => {
       secure: true,
       path: "/",
       maxAge: 60 * 60 * 24 * 7,
+    });
+  });
+
+  describe("destroySession", () => {
+    beforeEach(() => {
+      vi.clearAllMocks();
+      vi.stubEnv("NODE_ENV", "production");
+      vi.stubEnv("AUTH_SECRET", "");
+      vi.mocked(cookies).mockResolvedValue({ set: cookieSet } as never);
+    });
+
+    afterEach(() => {
+      vi.unstubAllEnvs();
+    });
+
+    it("expires the session cookie with matching production options", async () => {
+      await expect(destroySession()).resolves.toBeUndefined();
+
+      expect(cookieSet).toHaveBeenCalledWith("qt_session", "", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: true,
+        path: "/",
+        maxAge: 0,
+      });
+    });
+
+    it("does not set a secure cookie outside production", async () => {
+      vi.stubEnv("NODE_ENV", "development");
+
+      await destroySession();
+
+      expect(cookieSet.mock.calls[0]?.[2]).toMatchObject({ secure: false });
     });
   });
 
