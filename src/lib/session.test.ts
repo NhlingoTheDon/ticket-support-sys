@@ -1,15 +1,69 @@
 // @vitest-environment node
 
-import { jwtVerify } from "jose";
+import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { createSession, destroySession } from "./session";
+import { createSession, destroySession, getSession } from "./session";
 
 vi.mock("next/headers", () => ({
   cookies: vi.fn(),
 }));
 
 const cookieSet = vi.fn();
+const cookieGet = vi.fn();
+
+describe("getSession", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.stubEnv("AUTH_SECRET", "session-test-secret");
+    vi.mocked(cookies).mockResolvedValue({ get: cookieGet } as never);
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it("returns the user ID for a valid session token", async () => {
+    const token = await new SignJWT({})
+      .setProtectedHeader({ alg: "HS256" })
+      .setSubject("user-123")
+      .setExpirationTime("1h")
+      .sign(new TextEncoder().encode("session-test-secret"));
+    cookieGet.mockReturnValue({ value: token });
+
+    await expect(getSession()).resolves.toEqual({ userId: "user-123" });
+  });
+
+  it("returns null when the session cookie is missing", async () => {
+    cookieGet.mockReturnValue(undefined);
+
+    await expect(getSession()).resolves.toBeNull();
+  });
+
+  it("returns null for an invalid session token", async () => {
+    cookieGet.mockReturnValue({ value: "invalid-token" });
+
+    await expect(getSession()).resolves.toBeNull();
+  });
+
+  it("returns null for an expired session token", async () => {
+    const token = await new SignJWT({})
+      .setProtectedHeader({ alg: "HS256" })
+      .setSubject("user-123")
+      .setExpirationTime(Math.floor(Date.now() / 1000) - 1)
+      .sign(new TextEncoder().encode("session-test-secret"));
+    cookieGet.mockReturnValue({ value: token });
+
+    await expect(getSession()).resolves.toBeNull();
+  });
+
+  it("returns null when AUTH_SECRET is missing", async () => {
+    vi.stubEnv("AUTH_SECRET", "");
+    cookieGet.mockReturnValue({ value: "session-token" });
+
+    await expect(getSession()).resolves.toBeNull();
+  });
+});
 
 describe("createSession", () => {
   beforeEach(() => {
