@@ -137,7 +137,8 @@ Negative:
   - Recorded 2026-12-30 (issue #10): Next.js 16.5.3, React 19.3.1, TypeScript 5.x, Tailwind CSS 4.3.3, ESLint 10.x. Note: Next.js 16.x was installed instead of the 15.x baseline; the App Router APIs used here are compatible.
   - Recorded 2026-12-31 (issue #12): Prisma CLI and Client 6.19.3 (latest 6.x baseline; newer 8.x/7.x CLI uses a different contract workflow, so we stayed on 6.x).
   - Recorded 2026-12-31 (issue #13): bcryptjs 3.0.3 (cost 12 for seed users) and tsx 4.23.18 (runs prisma/seed.ts).
-  - jose and zod versions will be recorded when those packages are added in later issues.
+  - Recorded 2027-01-01 (issue #16): zod 4.6.7.
+  - jose will be recorded when it is added in issues #18/#19.
 - In Sprint 5, configure Sentry scrubbing and inspect one test event.
 - If Sentry is not used, write ADR 0002 to change the requirements.
 - After Sprint 5, decide whether to deploy. Deployment is not part of the MVP.
