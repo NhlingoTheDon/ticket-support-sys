@@ -24,3 +24,13 @@ export async function createSession(userId: string): Promise<void> {
     maxAge: sessionMaxAge,
   });
 }
+
+export async function destroySession(): Promise<void> {
+  (await cookies()).set("qt_session", "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 0,
+  });
+}
